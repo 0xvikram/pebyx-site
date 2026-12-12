@@ -6,7 +6,7 @@ import { JsonLd } from "@/lib/json-ld";
 import { CONTACT_EMAIL, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { PALETTE } from "@/lib/tokens";
 
-const TITLE = `${SITE_NAME} — AI and automation for e-commerce brands`;
+const TITLE = `${SITE_NAME} — one team for every e-commerce need`;
 
 // Display: Inter Tight 500, -0.03em, sentence case. The comp names Switzer
 // (Fontshare) as the intended face; Inter Tight is its Google stand-in.

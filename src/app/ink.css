@@ -852,6 +852,65 @@ html:has(.dm) .ivc[data-tone] {
 .dm-c .c-svc li {
   min-height: 11rem;
 }
+/* Services in four packages: a heading row over each card grid, then the
+   offer line and the booking button. */
+.dm-c .c-line-tight {
+  padding-block: 1rem 2.5rem;
+}
+.dm-c .c-pkgs {
+  padding-block: 1rem clamp(5rem, 9vw, 8rem);
+}
+.dm-c .c-pkgs .c-svc {
+  padding-block: 0;
+}
+.dm-c .c-pkg + .c-pkg {
+  margin-top: 3.5rem;
+}
+.dm-c .c-pkg-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--dm-rule);
+}
+.dm-c .c-pkg-h h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.dm-c .c-pkg-h p {
+  margin: 0;
+  color: var(--dm-quiet);
+}
+.dm-c .c-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--dm-rule);
+}
+.dm-c .c-offer p {
+  margin: 0;
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.dm-c .c-offer em {
+  font-style: normal;
+  color: var(--dm-orange);
+}
 .dm-c .c-line {
   max-width: 96rem;
   padding-block: 1rem clamp(5rem, 9vw, 8rem);
