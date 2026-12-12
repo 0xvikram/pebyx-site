@@ -388,7 +388,7 @@ export const TEARDOWNS: Teardown[] = [
 export const FAQS = [
   {
     q: "What does it cost?",
-    a: "Less than a typical agency. Every job is quoted in writing before it starts, and you don't need a retainer to begin.",
+    a: "Every job is quoted in writing before it starts, and you don't need a retainer to begin.",
   },
   {
     q: "Can one team really do all of this?",
@@ -468,7 +468,7 @@ export type TeamFigure = { value: number | string; prefix?: string; suffix?: str
 export const TEAM_FIGURES: TeamFigure[] = [
   { value: 7, suffix: " yrs", caption: "Building software and services for online stores." },
   { value: 30, suffix: "k+", caption: "Brands run on software our team has built." },
-  { value: "$1.2Bn+", caption: "In extra revenue for the stores using it." },
+  { value: "1.2", prefix: "$", suffix: "Bn+", caption: "In extra revenue for the stores using it." },
   { value: 24, suffix: "%", caption: "Higher average order value across those stores." },
 ];
 
