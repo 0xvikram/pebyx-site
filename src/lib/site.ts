@@ -6,11 +6,13 @@ import { mediaSrc } from "./media";
 export const SITE_NAME = "Pebyx";
 export const SITE_URL = "https://pebyx.com"; // PLACEHOLDER: domain not bought yet.
 export const SITE_TAGLINE =
-  "AI creative, AI-search visibility, retention and automation for online stores. Every job is scoped in writing before it starts. Start by pasting your store address.";
+  "One team for everything your online store needs: ads, AI search, personalisation, order and delivery calls, monitoring and retention. Built by people with 7 years in e-commerce, priced below typical agency rates.";
 
 // PLACEHOLDER: dummy inbox until the real one exists.
 export const CONTACT_EMAIL = "hello@pebyx.com";
-// PLACEHOLDER: replace with the real booking link (Cal.com or similar).
+// BOOKING LINK: paste the real booking page here (Cal.com, Calendly or
+// similar). Every "Book a call" button on the site uses this one value:
+// hero, nav, phone menu, services, contact, brief form and footer.
 export const BOOKING_URL = "#contact";
 
 // The real demo workspace. It accepts ?url=<store url>.
@@ -385,8 +387,20 @@ export const TEARDOWNS: Teardown[] = [
 
 export const FAQS = [
   {
+    q: "What does it cost?",
+    a: "Every job is quoted in writing before it starts, and you don't need a retainer to begin.",
+  },
+  {
+    q: "Can one team really do all of this?",
+    a: "Yes. Engineers, designers and operators with 7 years in e-commerce, working with tools we've built ourselves for calls, tracking, personalisation and monitoring.",
+  },
+  {
+    q: "Do you work with larger brands?",
+    a: "Yes. Larger brands get one team across the whole stack and a named lead for every request.",
+  },
+  {
     q: "Which platforms?",
-    a: "Mostly Shopify, plus WooCommerce and BigCommerce, with Klaviyo, Meta, Google, n8n and Make around them.",
+    a: "Mostly Shopify and Shopify Plus, plus WooCommerce, BigCommerce and headless stores, with Klaviyo, Meta, Google, n8n and Make around them.",
   },
   {
     q: "What do you need to start?",
@@ -394,15 +408,11 @@ export const FAQS = [
   },
   {
     q: "Do you use AI?",
-    a: "Yes, for creative, drafts and analysis. A person checks everything before it goes live.",
-  },
-  {
-    q: "Do we have to sign a retainer?",
-    a: "No. Every job is a one-off, scoped in writing before it starts.",
+    a: "Yes, for creative, calls, drafts and analysis. A person checks everything before it goes live.",
   },
   {
     q: "Who is behind this?",
-    a: "A small studio based in India. The Studio page covers who does the work and our working hours.",
+    a: "A team based in India, working with brands worldwide. The people on your call do the work.",
   },
 ];
 
@@ -448,3 +458,72 @@ export const CARD_CURSOR_LABEL = "Open";
 // the names only; ivory adds each tool's monochrome logo where Simple Icons
 // has one (src/lib/tool-icons.ts; nominative use, CC0 path data).
 export const TOOL_STRIP = ["Shopify", "WooCommerce", "Klaviyo", "Meta", "GA4", "Gorgias"];
+
+// ---------------------------------------------------------------------
+// The platform: the team's track record and the full service menu.
+
+/** The team's track record (studio section). `value` counts up when it's a
+ * whole number; a string is shown as written. */
+export type TeamFigure = { value: number | string; prefix?: string; suffix?: string; caption: string };
+export const TEAM_FIGURES: TeamFigure[] = [
+  { value: 7, suffix: " yrs", caption: "Building software and services for online stores." },
+  { value: 30, suffix: "k+", caption: "Brands run on software our team has built." },
+  { value: "1.2", prefix: "$", suffix: "Bn+", caption: "In extra revenue for the stores using it." },
+  { value: 24, suffix: "%", caption: "Higher average order value across those stores." },
+];
+
+/** The line under the services, next to the booking button. */
+export const PLATFORM_OFFER = {
+  line: "One team, one invoice, every part of your store. Priced below what agencies charge.",
+  accent: "below what agencies charge.",
+};
+
+export type ServicePackage = { id: string; name: string; line: string; services: { gate: string; line: string }[] };
+
+/** The service menu, in four packages (home page, "What we do"). */
+export const PACKAGES: ServicePackage[] = [
+  {
+    id: "found",
+    name: "Get found",
+    line: "More of the right people, counted properly.",
+    services: [
+      { gate: "AI ad creative", line: "Ads cut from your catalogue." },
+      { gate: "AI-search visibility", line: "Named by ChatGPT, or not." },
+      { gate: "Tracking repair", line: "Every sale counted once." },
+      { gate: "Bot traffic clean-up", line: "Bots out of your GA4 and Meta numbers." },
+    ],
+  },
+  {
+    id: "sell",
+    name: "Sell more",
+    line: "Bigger orders from the visitors you already have.",
+    services: [
+      { gate: "Personalised storefront", line: "A store that reorders itself for each shopper." },
+      { gate: "Upsells and bundles", line: "From the product page to checkout." },
+      { gate: "AI product photoshoots", line: "Studio shots without the studio." },
+    ],
+  },
+  {
+    id: "run",
+    name: "Run smoothly",
+    line: "Orders confirmed, delivered and watched over.",
+    services: [
+      { gate: "Order confirmation calls", line: "Risky orders checked by phone before they ship." },
+      { gate: "Delivery rescue calls", line: "Failed deliveries rebooked, not returned." },
+      { gate: "24/7 store monitoring", line: "Broken pages and checkouts caught fast." },
+      { gate: "Fraud checks", line: "Bad orders flagged before you ship them." },
+      { gate: "Inventory planning", line: "Stock in line with what will sell." },
+      { gate: "Tool connections", line: "Apps that share their data." },
+    ],
+  },
+  {
+    id: "back",
+    name: "Bring them back",
+    line: "Second orders, saved carts and fewer refunds.",
+    services: [
+      { gate: "Retention and LTV audit", line: "Flows that bring buyers back." },
+      { gate: "Checkout recovery calls", line: "Stalled carts get a call, if the shopper asked." },
+      { gate: "Exchange calls", line: "A new size instead of a refund." },
+    ],
+  },
+];

@@ -163,7 +163,7 @@ test("home motion: every block shows after scrolling, figures end on their value
   await expect(page.locator("html[data-ink-motion]")).toHaveCount(1);
   await expect(page.locator(".c-rot .sr-only li")).toHaveCount(6);
   await expect(page.locator(".c-names button")).toHaveCount(6);
-  for (let y = 0; y < 12; y++) {
+  for (let y = 0; y < 24; y++) {
     await page.mouse.wheel(0, 700);
     await page.waitForTimeout(120);
   }

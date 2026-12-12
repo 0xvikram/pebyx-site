@@ -5,7 +5,7 @@ import { InkMotion, ReviewsRotator, Words } from "@/components/ink/InkMotion";
 import { BriefForm } from "@/components/ivory/BriefForm";
 import { IvoryFooter } from "@/components/ivory/IvoryFooter";
 import { JsonLd } from "@/lib/json-ld";
-import { BOOKING_URL, CONTACT_EMAIL, FAQS, METRICS, REVIEWS, SERVICES, TEARDOWNS } from "@/lib/site";
+import { BOOKING_URL, CONTACT_EMAIL, FAQS, METRICS, PACKAGES, PLATFORM_OFFER, REVIEWS, TEAM_FIGURES, TEARDOWNS } from "@/lib/site";
 import "./ink.css";
 
 /*
@@ -22,9 +22,9 @@ import "./ink.css";
  */
 
 // The team, not a headcount.
-const LEDE = "A team of professional developers fixing what leaks in online stores.";
+const LEDE = "One team for everything your online store needs, priced below typical agency rates.";
 const STUDIO_LINE =
-  "We're a team of developers who've spent years inside online stores. The people on your call do the work: every job scoped in writing, built in the tools you already use.";
+  "Engineers, designers and operators who have spent 7 years building for online stores, with tools we built ourselves for calls, tracking, personalisation and monitoring. The people on your call do the work.";
 
 /**
  * A section's film with its heading on the floor beside the scene. The
@@ -148,21 +148,52 @@ export default function Home() {
 
         <section id="d-studio" aria-labelledby="studio-title" className="c-sec c-ink">
           <Scene id="studio" title="Professionals, start to finish." film="tower" once side="right" subject={[52, 92]} alt="Seen from above, on black: pebbles stack orange cubes into a small tower." />
-          <p className="dm-wrap c-line" data-rv="up">
+          <p className="dm-wrap c-line c-line-tight" data-rv="up">
             {STUDIO_LINE}
           </p>
+          <ul className="dm-wrap c-figs" data-rv="stagger">
+            {TEAM_FIGURES.map((f) => (
+              <li key={f.caption}>
+                <b>
+                  {f.prefix}
+                  {typeof f.value === "number" ? <span data-count={f.value}>{f.value}</span> : f.value}
+                  {f.suffix === "%" ? f.suffix : f.suffix ? <small>{f.suffix}</small> : null}
+                </b>
+                <span>{f.caption}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="d-services" aria-labelledby="services-title" className="c-sec c-cream">
-          <Scene id="services" title="What we fix" film="tools" once side="left" subject={[10, 57]} alt="Seen from above: pebbles lift an orange magnifier, brush and wrench out of a black toolbox." />
-          <ol className="dm-wrap c-svc" data-rv="stagger">
-            {SERVICES.map((s) => (
-              <li key={s.id}>
-                <b>{s.gate}</b>
-                <span>{s.line}</span>
-              </li>
+          <Scene id="services" title="What we do" film="tools" once side="left" subject={[10, 57]} alt="Seen from above: pebbles lift an orange magnifier, brush and wrench out of a black toolbox." />
+          <div className="dm-wrap c-pkgs">
+            {PACKAGES.map((p) => (
+              <div key={p.id} className="c-pkg">
+                <div className="c-pkg-h" data-rv="up">
+                  <h3 id={`pkg-${p.id}`}>{p.name}</h3>
+                  <p>{p.line}</p>
+                </div>
+                <ol className="c-svc" data-rv="stagger">
+                  {p.services.map((s) => (
+                    <li key={s.gate}>
+                      <b>{s.gate}</b>
+                      <span>{s.line}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))}
-          </ol>
+            <div className="c-offer" data-rv="up">
+              <p>
+                {PLATFORM_OFFER.line.replace(PLATFORM_OFFER.accent, "")}
+                <em>{PLATFORM_OFFER.accent}</em>
+              </p>
+              <a href={BOOKING_URL} className="dm-btn">
+                Book a call
+              </a>
+            </div>
+          </div>
         </section>
 
         <section id="d-reviews" aria-labelledby="reviews-title" className="c-sec c-ink c-pad">
