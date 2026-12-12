@@ -157,7 +157,7 @@ export default function Home() {
                 <b>
                   {f.prefix}
                   {typeof f.value === "number" ? <span data-count={f.value}>{f.value}</span> : f.value}
-                  {f.suffix ? <small>{f.suffix}</small> : null}
+                  {f.suffix === "%" ? f.suffix : f.suffix ? <small>{f.suffix}</small> : null}
                 </b>
                 <span>{f.caption}</span>
               </li>

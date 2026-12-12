@@ -890,6 +890,13 @@ html:has(.dm) .ivc[data-tone] {
 .dm-c .c-pkgs .c-svc li:hover b {
   color: var(--dm-orange);
 }
+@media (min-width: 40.0625rem) {
+  .dm-c .c-pkg-h {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 0.5rem 2rem;
+  }
+}
 @media (max-width: 40rem) {
   .dm-c .c-pkgs .c-svc li {
     grid-template-columns: minmax(0, 1fr);
